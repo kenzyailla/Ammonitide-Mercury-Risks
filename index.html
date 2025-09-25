@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزئبق في مستحضرات التجميل - التاريخ والمخاطر</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            background: #3498db;
+        }
+        
+        .tab-btn.active {
+            background: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h3 {
+            color: #e74c3c;
+            margin: 25px 0 15px 0;
+        }
+        
+        .chemical-formula {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #3498db;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: center;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .warning-box::before {
+            content: "⚠️";
+            font-size: 2em;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+        }
+        
+        .warning-content {
+            margin-right: 50px;
+        }
+        
+        .mechanism-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-right: 4px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: right;
+            border: 1px solid #ddd;
+        }
+        
+        .comparison-table th {
+            background: #34495e;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        
+        .badge-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>الزئبق في مستحضرات التبييض: التاريخ والمخاطر</h1>
+            <div class="subtitle">آلية العمل التاريخية ولماذا تم المنع</div>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="openTab('tab1')">الكشف الكيميائي</button>
+            <button class="tab-btn" onclick="openTab('tab2')">الاستخدام التاريخي</button>
+            <button class="tab-btn" onclick="openTab('tab3')">المخاطر الصحية</button>
+            <button class="tab-btn" onclick="openTab('tab4')">البدائل الآمنة</button>
+        </div>
+        
+        <div id="tab1" class="tab-content active">
+            <h2>آلية الكشف الكيميائي عن البزموث</h2>
+            
+            <div class="warning-box">
+                <div class="warning-content">
+                    <h3>تحذير مهم</h3>
+                    <p>هذه المعلومات للأغراض التعليمية والتاريخية فقط. لا تحاول تنفيذ هذه التفاعلات دون إشراف متخصص في بيئة مخبرية آمنة.</p>
+                </div>
+            </div>
+            
+            <h3>المكونات الأساسية</h3>
+            <div class="chemical-formula">
+                (NH₄)₂[Hg(SCN)₄] :القصدير الأمونيومي<br>
+                BiO(NO₃) :نترات البزموث الأساسية<br>
+                ZnO :أكسيد الزنك
+            </div>
+            
+            <h3>الخطوات التفصيلية</h3>
+            
+            <div class="mechanism-step">
+                <span class="step-number">1</span>
+                <strong>عزل البزموث باستخدام أكسيد الزنك</strong>
+                <p>يستخدم ZnO لفصل البزموث عن الأيونات المزعجة مثل النحاس والكادميوم. عند معادلة المحلول الحمضي، يترسب هيدروكسيد البزموث عند pH 5-6 بينما تبقى الأيونات الأخرى ذائبة.</p>
+            </div>
+            
+            <div class="mechanism-step">
+                <span class="step-number">2</span>
+                <strong>إذابة الراسب</strong>
+                <p>يُذاب راسب هيدروكسيد البزموث في حمض الهيدروكلوريك:</p>
+                <div class="chemical-formula">Bi(OH)₃ + 3HCl → BiCl₃ + 3H₂O</div>
+            </div>
+            
+            <div class="mechanism-step">
+                <span class="step-number">3</span>
+                <strong>التفاعل مع الكاشف</strong>
+                <p>إضافة القصدير الأمونيومي يؤدي إلى تكوين راسب مميز:</p>
+                <div class="chemical-formula">Bi³⁺ + 3SCN⁻ → Bi(SCN)₃ ↓</div>
+                <p>النتيجة: راسب أصفر برتقالي مميز يؤكد وجود البزموث.</p>
+            </div>
+        </div>
+        
+        <div id="tab2" class="tab-content">
+            <h2>الاستخدام التاريخي في تفتيح البشرة</h2>
+            
+            <div class="warning-box">
+                <div class="warning-content">
+                    <h3>⚠️ تحذير صحي</h3>
+                    <p>الزئبق مادة سامة تم منعها عالميًا في مستحضرات التجميل. لا تستخدم أي منتجات تحتوي على الزئبق.</p>
+                </div>
+            </div>
+            
+            <h3>آلية العمل التاريخية المزعومة</h3>
+            
+            <div class="mechanism-step">
+                <h4>دور الزئبق (المكون الخطير)</h4>
+                <ul>
+                    <li><strong>تثبيط إنزيم التيروزينيز:</strong> يرتبط الزئبق بالإنزيم المسؤول عن إنتاج الميلانين ويعطله</li>
+                    <li><strong>تقشير سام للخلايا:</strong> يتسبب في موت الخلايا وتسريع تقشر الجلد</li>
+                    <li><strong>نتيجة مزيفة:</strong> تفتيح سريع لكنه مؤقت وقائم على تسميم الجلد</li>
+                </ul>
+            </div>
+            
+            <div class="mechanism-step">
+                <h4>دور المكونات المساعدة</h4>
+                <p><strong>أكسيد الزنك:</strong> حاجز مادي ضد الأشعة فوق البنفسجية + تأثير مهدئ</p>
+                <p><strong>نترات البزموث:</strong> تأثير تغطية فوري - يعمل مثل كريم أساس لتخفيف المظهر</p>
+            </div>
+            
+            <h3>الجدول الزمني للاستخدام والمنع</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>الفترة</th>
+                    <th>الوضع</th>
+                    <th>الملاحظات</th>
+                </tr>
+                <tr>
+                    <td>قبل 1900</td>
+                    <td><span class="badge badge-warning">شائع الاستخدام</span></td>
+                    <td>عدم الوعي الكافي بمخاطر الزئبق</td>
+                </tr>
+                <tr>
+                    <td>1900-1970</td>
+                    <td><span class="badge badge-danger">تحذيرات متزايدة</span></td>
+                    <td>بداية توثيق حالات التسمم بالزئبق</td>
+                </tr>
+                <tr>
+                    <td>1970-2000</td>
+                    <td><span class="badge badge-danger">منع تدريجي</span></td>
+                    <td>منظمة FDA تبدأ في تنظيم محتوى الزئبق</td>
+                </tr>
+                <tr>
+                    <td>2000-حتى الآن</td>
+                    <td><span class="badge badge-success">منع كامل عالميًا</span></td>
+                    <td>منظمة الصحة العالمية تحظر الزئبق في التجميل</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div id="tab3" class="tab-content">
+            <h2>المخاطر الصحية الجسيمة</h2>
+            
+            <div class="warning-box">
+                <div class="warning-content">
+                    <h3>خطر مميت</h3>
+                    <p>الزئبق يتراكم في الجسم ويسبب أضرارًا دائمة لا رجعة فيها</p>
+                </div>
+            </div>
+            
+            <h3>أضرار مباشرة على الجلد</h3>
+            <ul>
+                <li>تلف دائم لخلايا الجلد</li>
+                <li>تغير لون الجلد بشكل عكسي (بقع داكنة دائمة)</li>
+                <li>ضمور الجلد وترققه</li>
+                <li>حساسية مفرطة وتهيج دائم</li>
+            </ul>
+            
+            <h3>أضرار جهازية خطيرة</h3>
+            
+            <div class="mechanism-step">
+                <h4>تلف الكلى <span class="badge badge-danger">خطر شديد</span></h4>
+                <p>الزئبق يتراكم في الكلى ويسبب فشل كلوي تدريجي</p>
+            </div>
+            
+            <div class="mechanism-step">
+                <h4>تلف الجهاز العصبي <span class="badge badge-danger">ضرر دائم</span></h4>
+                <p>يتسبب في: رعشة، فقدان ذاكرة، اكتئاب، هلوسة</p>
+            </div>
+            
+            <div class="mechanism-step">
+                <h4>مخاطر على الحوامل <span class="badge badge-danger">كارثي</span></h4>
+                <p>تشوهات جنينية وتلف في دماغ الجنين</p>
+            </div>
+            
+            <h3>لماذا يتم امتصاص الزئبق بسهولة؟</h3>
+            <p>جزيئات الزئبق صغيرة enough لاختراق حاجز الجلد والوصول إلى مجرى الدم، ثم تتراكم في الأعضاء الحيوية.</p>
+        </div>
+        
+        <div id="tab4" class="tab-content">
+            <h2>البدائل الآمنة الحديثة</h2>
+            
+            <h3>مقارنة بين القديم والحديث</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>المادة</th>
+                    <th>فترة الاستخدام</th>
+                    <th>السلامة</th>
+                    <th>الفعالية</th>
+                </tr>
+                <tr>
+                    <td>الزئبق</td>
+                    <td>تاريخي (ممنوع الآن)</td>
+                    <td><span class="badge badge-danger">خطير جدًا</span></td>
+                    <td><span class="badge badge-warning">سريع لكن مؤقت</span></td>
+                </tr>
+                <tr>
+                    <td>هيدروكينون</td>
+                    <td>بوصفة طبية فقط</td>
+                    <td><span class="badge badge-warning">بحذر طبي</span></td>
+                    <td><span class="badge badge-success">فعال</span></td>
+                </tr>
+                <tr>
+                    <td>فيتامين C</td>
+                    <td>حديث وآمن</td>
+                    <td><span class="badge badge-success">آمن تمامًا</span></td>
+                    <td><span class="badge badge-success">جيد</span></td>
+                </tr>
+                <tr>
+                    <td>حمض الكوجيك</td>
+                    <td>حديث وآمن</td>
+                    <td><span class="badge badge-success">آمن</span></td>
+                    <td><span class="badge badge-success">جيد إلى ممتاز</span></td>
+                </tr>
+            </table>
+            
+            <h3>الركائز الأساسية للعناية الآمنة</h3>
+            
+            <div class="mechanism-step">
+                <span class="step-number">1</span>
+                <strong>الواقي الشمسي اليومي</strong>
+                <p>أهم خطوة على الإطلاق - يمنع تحفيز إنتاج الميلانين من الأصل</p>
+            </div>
+            
+            <div class="mechanism-step">
+                <span class="step-number">2</span>
+                <strong>مثبطات التيروزينيز الآمنة</strong>
+                <p>مثل فيتامين C، حمض الكوجيك، الأربوتين - تثبط الإنزيم بدون سمية</p>
+            </div>
+            
+            <div class="mechanism-step">
+                <span class="step-number">3</span>
+                <strong>تقشير منظم</strong>
+                <p>مثل الريتينول - يساعد في تجديد الخلايا بشكل صحي ومنظم</p>
+            </div>
+            
+            <div class="warning-box">
+                <div class="warning-content">
+                    <h3>نصيحة مهمة</h3>
+                    <p>استشر طبيب الجلدية قبل استخدام أي منتجات تفتيح. العلاج الصحيح يعتمد على تشخيص دقيق لنوع البقع وسببها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 - المعلومات لأغراض تعليمية فقط - لا تستخدم الزئبق في مستحضرات التجميل</p>
+            <p>الزئبق مادة سامة تم منعها عالميًا لحماية الصحة العامة</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            // إخفاء جميع المحتويات
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            
+            // إلغاء تنشيط جميع الأزرار
+            var tabButtons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            // إظهار المحتوى المحدد وتنشيط الزر
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
